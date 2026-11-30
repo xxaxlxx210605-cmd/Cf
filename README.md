@@ -4,7 +4,7 @@ App personal para apoyar tu cambio físico (bajar grasa), en español y sin anun
 
 - **Hoy**: checklist de hábitos (agua, entrenar, pasos, sueño, sin chatarra, proteína), editable, con racha y cuadrícula de 12 semanas.
 - **Progreso**: registro de peso con gráfica, meta, ritmo semanal, fecha estimada, IMC; medidas (cintura, cadera, pecho, brazo).
-- **Rutina**: 3 rutinas en casa sin equipo (A piernas y core, B empuje y abdomen, C circuito quema grasa), nivel principiante o intermedio, marcar series y temporizador de descanso.
+- **Rutina**: plan de físico atlético 3 días por semana en casa (A empuje atlético, B piernas de atleta, C espalda y condición), cada sesión con bloques de potencia, fuerza, estética y acabado; nivel principiante o intermedio, descanso por ejercicio.
 - **Perfil**: peso inicial, meta, estatura; **calculadora de calorías** (Mifflin-St Jeor) con proteína, carbohidratos y grasa; respaldo de datos y borrar todo.
 
 Los datos se guardan solo en tu teléfono (localStorage).

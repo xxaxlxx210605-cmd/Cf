@@ -90,6 +90,13 @@ th{font-weight:600;color:var(--muted);font-size:13px}
 .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--lime);color:#0f1222;border-radius:6px;padding:1px 6px}
 .exr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
 .exr:last-child{border-bottom:0}
+.blk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px;padding:6px 10px;border-radius:8px;background:var(--main);color:#fff;font:800 15px Archivo,sans-serif}
+.blk span{font:500 13px Inter,sans-serif;opacity:.9}
+.plan{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px;text-align:center;font-size:13px}
+.plan div{padding:8px 2px;border-radius:8px;background:var(--surf);border:1px solid var(--line);color:var(--muted)}
+.plan div b{display:block;font:800 16px Archivo,sans-serif;color:var(--ink)}
+.plan div.t{background:var(--main);border-color:var(--main);color:#dfe4ff}
+.plan div.t b{color:#fff}
 .exr h3{font:600 17px Inter,sans-serif;letter-spacing:0}
 .exr p{margin:0;color:var(--muted);font-size:14px;grid-column:1/-1}
 .exr .dose{font:800 18px Archivo,sans-serif;white-space:nowrap}
@@ -188,7 +195,8 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;padding:10
 
   <!-- RUTINA -->
   <section id="v-rutina" hidden>
-    <div class="h"><h2>Rutina en casa</h2><p>sin equipo</p></div>
+    <div class="h"><h2>Físico atlético</h2><p>3 días por semana, en casa</p></div>
+    <div class="plan"><div class="t">Lun<b>A</b></div><div>Mar<b>·</b></div><div class="t">Mié<b>B</b></div><div>Jue<b>·</b></div><div class="t">Vie<b>C</b></div><div>Sáb<b>·</b></div><div>Dom<b>·</b></div></div>
     <div class="days" id="days"></div>
     <div class="row" style="margin-bottom:12px">
       <select id="level" aria-label="Nivel"><option value="0">Principiante</option><option value="1">Intermedio</option></select>
@@ -200,7 +208,12 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;padding:10
       <button class="pri" id="finish" disabled>Terminar entrenamiento</button>
       <span class="note" style="margin:0" id="finishNote">Marca cada serie al terminarla.</span>
     </div>
-    <p class="note">Calienta 5 minutos (trote en tu lugar, círculos de brazos). Si algo duele de forma aguda, para. Para bajar grasa, lo que más pesa es comer un poco menos de lo que gastas y caminar a diario; la rutina cuida tu músculo.</p>
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:20px;margin-bottom:6px">Cómo progresar</h3>
+      <p style="margin:0 0 8px">Cada día entrena todo el cuerpo desde un ángulo distinto: <b>A</b> empuje y hombros, <b>B</b> piernas y glúteo, <b>C</b> espalda y condición. Así el físico queda en proporción y rinde, no solo se ve.</p>
+      <p style="margin:0 0 8px">Cuando completes todas las series con buena técnica dos sesiones seguidas, haz más difícil el ejercicio: más reps, bajar más lento, o meter peso con una mochila con libros. Al poder con todo, cambia a intermedio.</p>
+      <p style="margin:0">Los días sin rutina (·) camina 30 a 45 min o haz 8,000 pasos. Antes de entrenar calienta 5 min: trote en tu lugar, círculos de brazos, sentadillas lentas. Si algo duele de forma aguda, para.</p>
+    </div>
   </section>
 
   <!-- AJUSTES -->
@@ -263,27 +276,37 @@ const fmtD=k=>parse(k).toLocaleDateString('es-MX',{day:'numeric',month:'short'})
 const kg=n=>(Math.round(n*10)/10).toLocaleString('es-MX',{minimumFractionDigits:1,maximumFractionDigits:1});
 const DEF_HABITS=[['agua','Tomar 2 litros de agua'],['entreno','Entrenar o caminar 30 min'],['pasos','8,000 pasos'],['sueno','Dormir 7 horas'],['chatarra','Sin refresco ni comida chatarra'],['prote','Proteína en cada comida']].map(([id,name])=>({id,name}));
 
+/* [nombre, técnica, principiante [series,reps], intermedio [series,reps], descanso s, bloque] */
+const BINFO={p:'fresco, máxima velocidad',f:'base de músculo y fuerza',e:'forma: hombros, brazos, glúteo',a:'core y condición'};
+const BLK={p:'Potencia',f:'Fuerza',e:'Estética',a:'Acabado'};
 const ROUT={
- A:{n:'Piernas y core',t:'≈ 30 min',ex:[
-  ['Sentadillas','Pies al ancho de hombros, baja como si te sentaras.',[3,'15'],[4,'20']],
-  ['Zancadas alternas','Paso largo al frente, rodilla de atrás casi al piso.',[3,'10 por pierna'],[4,'14 por pierna']],
-  ['Puente de glúteo','Acostado, empuja con talones y aprieta glúteo arriba.',[3,'15'],[4,'20']],
-  ['Plancha','Cuerpo recto de cabeza a talones, abdomen firme.',[3,'30 s'],[3,'50 s']],
-  ['Escaladores','En posición de lagartija, lleva rodillas al pecho rápido.',[3,'30 s'],[4,'40 s']]]},
- B:{n:'Empuje y abdomen',t:'≈ 30 min',ex:[
-  ['Lagartijas','De rodillas si aún no salen completas. Pecho cerca del piso.',[3,'8'],[4,'15']],
-  ['Fondos en silla','Manos en el borde de una silla firme, baja doblando codos.',[3,'10'],[4,'15']],
-  ['Lagartija pica','Cadera arriba en forma de V, baja la cabeza hacia el piso.',[3,'6'],[4,'10']],
-  ['Abdominal bicicleta','Codo a rodilla contraria, sin jalar el cuello.',[3,'20'],[4,'30']],
-  ['Plancha lateral','Apoyado en un antebrazo, cadera arriba.',[3,'20 s por lado'],[3,'35 s por lado']]]},
- C:{n:'Circuito quema grasa',t:'≈ 25 min',ex:[
-  ['Jumping jacks','Ritmo constante, respira.',[4,'40 s'],[5,'45 s']],
-  ['Sentadilla con salto','Sin salto si eres principiante o te molestan las rodillas.',[4,'30 s'],[5,'40 s']],
-  ['Burpees','Versión sin salto ni lagartija si vas empezando.',[4,'30 s'],[5,'40 s']],
-  ['Rodillas arriba','Corre en tu lugar subiendo rodillas a la cadera.',[4,'40 s'],[5,'45 s']],
-  ['Plancha','Aguanta firme para cerrar la ronda.',[4,'30 s'],[5,'40 s']]]}
+ A:{n:'Empuje atlético',sub:'Pecho, hombros, tríceps',t:'≈ 40 min',ex:[
+  ['Salto de longitud','Brazos atrás, salta lo más lejos posible y cae suave con rodillas flexionadas. Calidad, no cansancio.',[4,'4'],[5,'5'],90,'p'],
+  ['Lagartija explosiva','Baja controlado y empuja fuerte para despegar las manos. Principiante: con manos en una silla o sofá.',[4,'5'],[5,'6'],90,'p'],
+  ['Lagartija con pausa','Baja en 3 segundos, pausa 1 s abajo, sube fuerte. De rodillas si hace falta.',[4,'8'],[4,'12'],90,'f'],
+  ['Lagartija pica','Cadera arriba en V, baja la cabeza entre las manos. Intermedio: pies sobre una silla. Hombros redondos y anchos.',[4,'6'],[4,'10'],90,'f'],
+  ['Lagartija diamante','Manos juntas bajo el pecho, codos pegados. Tríceps marcado.',[3,'8'],[3,'15'],60,'e'],
+  ['Elevaciones laterales','Con mochila, botellas o garrafones. Sube hasta los hombros, baja lento. La clave para hombros anchos.',[3,'15'],[4,'20'],60,'e'],
+  ['Fondos en silla','Manos en el borde de una silla firme, baja hasta 90° de codo.',[3,'10'],[3,'15'],60,'e'],
+  ['Hollow hold','Acostado, espalda baja pegada al piso, piernas y hombros despegados. Abdomen de atleta.',[3,'20 s'],[3,'40 s'],30,'a'],
+  ['Escaladores','Rodillas al pecho a máxima velocidad.',[3,'30 s'],[4,'40 s'],30,'a']]},
+ B:{n:'Piernas de atleta',sub:'Glúteo, piernas, core',t:'≈ 40 min',ex:[
+  ['Sentadilla con salto','Baja a media sentadilla y explota hacia arriba. Cae suave. Intermedio: zancada con salto alterna.',[4,'6'],[4,'8 por pierna'],90,'p'],
+  ['Sentadilla búlgara','Pie de atrás sobre una silla, baja recto. El rey de las piernas en casa. Intermedio: con mochila pesada.',[4,'8 por pierna'],[4,'12 por pierna'],90,'f'],
+  ['Peso muerto a una pierna','Cadera atrás, espalda recta, la otra pierna se va hacia atrás. Equilibrio y femoral.',[3,'8 por pierna'],[4,'12 por pierna'],60,'f'],
+  ['Puente de glúteo a una pierna','Empuja con el talón y aprieta 2 s arriba.',[3,'12 por pierna'],[4,'15 por pierna'],60,'e'],
+  ['Pantorrilla a una pierna','En el borde de un escalón, sube completo y baja lento.',[3,'15 por pierna'],[4,'20 por pierna'],45,'e'],
+  ['Elevación de piernas','Acostado, sube piernas rectas sin arquear la espalda baja. Abdomen bajo.',[3,'10'],[4,'15'],45,'a'],
+  ['Plancha con toque de hombro','En posición de lagartija, toca el hombro contrario sin mover la cadera.',[3,'16'],[3,'24'],30,'a']]},
+ C:{n:'Espalda y condición',sub:'Espalda ancha, bíceps, cardio',t:'≈ 40 min',ex:[
+  ['Burpee con salto','Pecho al piso, levántate y salta con brazos arriba. Rápido pero limpio.',[4,'5'],[5,'8'],90,'p'],
+  ['Remo invertido bajo la mesa','Acostado bajo una mesa firme, agárrate del borde y jala el pecho hacia ella con el cuerpo recto. Espalda en V.',[4,'8'],[4,'12'],90,'f'],
+  ['Remo con toalla en puerta','Toalla alrededor de las dos perillas de una puerta cerrada, inclínate atrás y jala. Aprieta omóplatos.',[3,'12'],[4,'15'],60,'f'],
+  ['Curl con mochila','Mochila con libros o garrafones, codos pegados, sube y baja lento.',[3,'12'],[4,'15'],60,'e'],
+  ['Y-T-W en el piso','Boca abajo, levanta brazos en forma de Y, luego T, luego W. Postura y espalda alta.',[3,'8 de cada'],[3,'12 de cada'],45,'e'],
+  ['Superman','Boca abajo, despega brazos y piernas, pausa 2 s arriba.',[3,'12'],[3,'15'],45,'e'],
+  ['Intervalos de rodillas arriba','20 s a tope, 40 s caminando en tu lugar. Quema grasa y te da condición.',[5,'20 s'],[8,'20 s'],40,'a']]}
 };
-
 const SKEY='cf-v1';
 let S;
 function seed(){
@@ -400,17 +423,18 @@ function renderRut(){
  const last={};S.workouts.forEach(w=>{if(!last[w.day]||w.d>last[w.day])last[w.day]=w.d});
  $('#days').innerHTML=Object.entries(ROUT).map(([k,r])=>`<button data-day="${k}" class="${cur.day===k?'on':''}"><b>Día ${k}</b><span>${r.n}</span><span>${last[k]?'Último: '+fmtD(last[k]):'Sin hacer'}</span></button>`).join('');
  const wk=S.workouts.filter(w=>(parse(TODAY)-parse(w.d))/864e5<7).length;
- $('#wkCount').textContent=`${wk} entrenamiento${wk===1?'':'s'} en los últimos 7 días · meta: 3 a 4`;
+ $('#wkCount').textContent=`${wk} entrenamiento${wk===1?'':'s'} en los últimos 7 días · meta: 3`;
  const r=ROUT[cur.day];let total=0,done=0;
- $('#routine').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">${r.n}</h3><span class="note">${r.t} · descansa 60 s entre series${cur.day==='C'?' · cada número es una ronda del circuito':''}</span>`+r.ex.map((e,i)=>{const[sets,reps]=e[2+lv];total+=sets;const dn=cur.done[i]||0;done+=Math.min(dn,sets);
-  return`<div class="exr"><h3>${e[0]}</h3><span class="dose">${sets} × ${reps}</span><p>${e[1]}</p><div class="sets">${Array.from({length:sets},(_,s)=>`<button data-ex="${i}" data-s="${s}" class="${s<dn?'on':''}" aria-label="Serie ${s+1}">${s+1}</button>`).join('')}</div></div>`}).join('');
+ let pb='';$('#routine').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">${r.n}</h3><span class="note">${r.sub} · ${r.t}</span>`+r.ex.map((e,i)=>{const[sets,reps]=e[2+lv];total+=sets;const dn=cur.done[i]||0;done+=Math.min(dn,sets);
+  const hd=e[5]!==pb?`<div class="blk">${BLK[e[5]]}<span>${BINFO[e[5]]}</span></div>`:'';pb=e[5];
+  return`${hd}<div class="exr"><h3>${e[0]}</h3><span class="dose">${sets} × ${reps}</span><p>${e[1]} <b>Descanso ${e[4]} s.</b></p><div class="sets">${Array.from({length:sets},(_,s)=>`<button data-ex="${i}" data-s="${s}" class="${s<dn?'on':''}" aria-label="Serie ${s+1}">${s+1}</button>`).join('')}</div></div>`}).join('');
  $('#finish').disabled=done<Math.ceil(total*.6);
  $('#finishNote').textContent=done>=total?'¡Todo completo!':`${done} de ${total} series`;
 }
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;S.cur={day:b.dataset.day,done:{}};save();renderRut()});
 $('#level').addEventListener('change',e=>{S.level=+e.target.value;S.cur.done={};save();renderRut()});
 $('#routine').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const i=+b.dataset.ex,s=+b.dataset.s;const dn=S.cur.done[i]||0;
- if(s<dn){S.cur.done[i]=s}else{S.cur.done[i]=s+1;startRest(60)}save();renderRut()});
+ if(s<dn){S.cur.done[i]=s}else{S.cur.done[i]=s+1;startRest(ROUT[S.cur.day].ex[i][4])}save();renderRut()});
 $('#finish').addEventListener('click',()=>{realData();const d=S.cur.day;S.workouts.push({d:TODAY,day:d});
  const c=S.checks[TODAY]||(S.checks[TODAY]=[]);if(S.habits.some(h=>h.id==='entreno')&&!c.includes('entreno'))c.push('entreno');
  S.cur={day:{A:'B',B:'C',C:'A'}[d],done:{}};clearInterval(tInt);$('#timer').hidden=true;save();renderAll();toast('¡Entrenamiento registrado!');location.hash='#hoy'});
