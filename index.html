@@ -195,7 +195,7 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;padding:10
 
   <!-- RUTINA -->
   <section id="v-rutina" hidden>
-    <div class="h"><h2>Físico atlético</h2><p>3 días por semana, en casa</p></div>
+    <div class="h"><h2>Físico estético</h2><p>3 días por semana, en casa</p></div>
     <div class="plan"><div class="t">Lun<b>A</b></div><div>Mar<b>·</b></div><div class="t">Mié<b>B</b></div><div>Jue<b>·</b></div><div class="t">Vie<b>C</b></div><div>Sáb<b>·</b></div><div>Dom<b>·</b></div></div>
     <div class="days" id="days"></div>
     <div class="row" style="margin-bottom:12px">
@@ -210,8 +210,8 @@ textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;padding:10
     </div>
     <div class="card" style="margin-top:16px">
       <h3 style="font-size:20px;margin-bottom:6px">Cómo progresar</h3>
-      <p style="margin:0 0 8px">Cada día entrena todo el cuerpo desde un ángulo distinto: <b>A</b> empuje y hombros, <b>B</b> piernas y glúteo, <b>C</b> espalda y condición. Así el físico queda en proporción y rinde, no solo se ve.</p>
-      <p style="margin:0 0 8px">Cuando completes todas las series con buena técnica dos sesiones seguidas, haz más difícil el ejercicio: más reps, bajar más lento, o meter peso con una mochila con libros. Al poder con todo, cambia a intermedio.</p>
+      <p style="margin:0 0 8px">El plan busca la figura en V: <b>hombros anchos, espalda ancha y cintura chica</b>, con pecho, brazos y piernas en proporción. Por eso los hombros se entrenan dos veces por semana y el abdomen en cada sesión.</p>
+      <p style="margin:0 0 8px">Para que el músculo crezca sin pesas: baja cada repetición lento (2 a 3 s) y termina cada serie cerca del fallo, cuando solo te quedarían 1 o 2 repeticiones más. Si una serie se siente fácil, súbele: más reps, más lento o mochila con más peso. Cuando todo se te haga fácil, cambia a intermedio.</p>
       <p style="margin:0">Los días sin rutina (·) camina 30 a 45 min o haz 8,000 pasos. Antes de entrenar calienta 5 min: trote en tu lugar, círculos de brazos, sentadillas lentas. Si algo duele de forma aguda, para.</p>
     </div>
   </section>
@@ -277,35 +277,36 @@ const kg=n=>(Math.round(n*10)/10).toLocaleString('es-MX',{minimumFractionDigits:
 const DEF_HABITS=[['agua','Tomar 2 litros de agua'],['entreno','Entrenar o caminar 30 min'],['pasos','8,000 pasos'],['sueno','Dormir 7 horas'],['chatarra','Sin refresco ni comida chatarra'],['prote','Proteína en cada comida']].map(([id,name])=>({id,name}));
 
 /* [nombre, técnica, principiante [series,reps], intermedio [series,reps], descanso s, bloque] */
-const BINFO={p:'fresco, máxima velocidad',f:'base de músculo y fuerza',e:'forma: hombros, brazos, glúteo',a:'core y condición'};
-const BLK={p:'Potencia',f:'Fuerza',e:'Estética',a:'Acabado'};
+const BINFO={m:'lo que construye músculo',f:'detalle: hombros, brazos, glúteo',a:'cintura marcada'};
+const BLK={m:'Principal',f:'Forma',a:'Abdomen'};
+/* [nombre, técnica, principiante [series,reps], intermedio [series,reps], descanso s, bloque] */
 const ROUT={
- A:{n:'Empuje atlético',sub:'Pecho, hombros, tríceps',t:'≈ 40 min',ex:[
-  ['Salto de longitud','Brazos atrás, salta lo más lejos posible y cae suave con rodillas flexionadas. Calidad, no cansancio.',[4,'4'],[5,'5'],90,'p'],
-  ['Lagartija explosiva','Baja controlado y empuja fuerte para despegar las manos. Principiante: con manos en una silla o sofá.',[4,'5'],[5,'6'],90,'p'],
-  ['Lagartija con pausa','Baja en 3 segundos, pausa 1 s abajo, sube fuerte. De rodillas si hace falta.',[4,'8'],[4,'12'],90,'f'],
-  ['Lagartija pica','Cadera arriba en V, baja la cabeza entre las manos. Intermedio: pies sobre una silla. Hombros redondos y anchos.',[4,'6'],[4,'10'],90,'f'],
-  ['Lagartija diamante','Manos juntas bajo el pecho, codos pegados. Tríceps marcado.',[3,'8'],[3,'15'],60,'e'],
-  ['Elevaciones laterales','Con mochila, botellas o garrafones. Sube hasta los hombros, baja lento. La clave para hombros anchos.',[3,'15'],[4,'20'],60,'e'],
-  ['Fondos en silla','Manos en el borde de una silla firme, baja hasta 90° de codo.',[3,'10'],[3,'15'],60,'e'],
-  ['Hollow hold','Acostado, espalda baja pegada al piso, piernas y hombros despegados. Abdomen de atleta.',[3,'20 s'],[3,'40 s'],30,'a'],
-  ['Escaladores','Rodillas al pecho a máxima velocidad.',[3,'30 s'],[4,'40 s'],30,'a']]},
- B:{n:'Piernas de atleta',sub:'Glúteo, piernas, core',t:'≈ 40 min',ex:[
-  ['Sentadilla con salto','Baja a media sentadilla y explota hacia arriba. Cae suave. Intermedio: zancada con salto alterna.',[4,'6'],[4,'8 por pierna'],90,'p'],
-  ['Sentadilla búlgara','Pie de atrás sobre una silla, baja recto. El rey de las piernas en casa. Intermedio: con mochila pesada.',[4,'8 por pierna'],[4,'12 por pierna'],90,'f'],
-  ['Peso muerto a una pierna','Cadera atrás, espalda recta, la otra pierna se va hacia atrás. Equilibrio y femoral.',[3,'8 por pierna'],[4,'12 por pierna'],60,'f'],
-  ['Puente de glúteo a una pierna','Empuja con el talón y aprieta 2 s arriba.',[3,'12 por pierna'],[4,'15 por pierna'],60,'e'],
-  ['Pantorrilla a una pierna','En el borde de un escalón, sube completo y baja lento.',[3,'15 por pierna'],[4,'20 por pierna'],45,'e'],
-  ['Elevación de piernas','Acostado, sube piernas rectas sin arquear la espalda baja. Abdomen bajo.',[3,'10'],[4,'15'],45,'a'],
-  ['Plancha con toque de hombro','En posición de lagartija, toca el hombro contrario sin mover la cadera.',[3,'16'],[3,'24'],30,'a']]},
- C:{n:'Espalda y condición',sub:'Espalda ancha, bíceps, cardio',t:'≈ 40 min',ex:[
-  ['Burpee con salto','Pecho al piso, levántate y salta con brazos arriba. Rápido pero limpio.',[4,'5'],[5,'8'],90,'p'],
-  ['Remo invertido bajo la mesa','Acostado bajo una mesa firme, agárrate del borde y jala el pecho hacia ella con el cuerpo recto. Espalda en V.',[4,'8'],[4,'12'],90,'f'],
-  ['Remo con toalla en puerta','Toalla alrededor de las dos perillas de una puerta cerrada, inclínate atrás y jala. Aprieta omóplatos.',[3,'12'],[4,'15'],60,'f'],
-  ['Curl con mochila','Mochila con libros o garrafones, codos pegados, sube y baja lento.',[3,'12'],[4,'15'],60,'e'],
-  ['Y-T-W en el piso','Boca abajo, levanta brazos en forma de Y, luego T, luego W. Postura y espalda alta.',[3,'8 de cada'],[3,'12 de cada'],45,'e'],
-  ['Superman','Boca abajo, despega brazos y piernas, pausa 2 s arriba.',[3,'12'],[3,'15'],45,'e'],
-  ['Intervalos de rodillas arriba','20 s a tope, 40 s caminando en tu lugar. Quema grasa y te da condición.',[5,'20 s'],[8,'20 s'],40,'a']]}
+ A:{n:'Pecho, hombros y tríceps',sub:'El frente: pecho lleno y hombros redondos',t:'≈ 40 min',ex:[
+  ['Lagartija declinada','Pies sobre una silla, manos al ancho de hombros. Pecho superior, el que da forma al torso. Principiante: lagartija normal.',[4,'8'],[4,'12'],90,'m'],
+  ['Lagartija con pausa','Baja en 3 s, pausa 1 s con el pecho casi en el piso, sube. De rodillas si hace falta.',[3,'10'],[4,'15'],90,'m'],
+  ['Lagartija pica','Cadera arriba en V, baja la cabeza entre las manos. Hombro de frente.',[3,'8'],[4,'10'],90,'m'],
+  ['Elevaciones laterales','Con mochila, botellas o garrafones. Sube hasta la altura de los hombros y baja lento. Lo que hace los hombros anchos.',[4,'15'],[4,'20'],45,'f'],
+  ['Lagartija diamante','Manos juntas bajo el pecho, codos pegados. Tríceps, que es 2/3 del brazo.',[3,'10'],[3,'15'],60,'f'],
+  ['Fondos en silla','Manos en el borde de una silla firme, baja hasta 90° de codo.',[3,'12'],[3,'15'],60,'f'],
+  ['Crunch con pausa','Sube el pecho hacia la cadera, aprieta 1 s arriba, baja lento.',[3,'15'],[3,'20'],30,'a']]},
+ B:{n:'Espalda, bíceps y abdomen',sub:'La V: espalda ancha y cintura chica',t:'≈ 40 min',ex:[
+  ['Remo invertido bajo la mesa','Acostado bajo una mesa firme, agárrate del borde y jala el pecho hacia ella con el cuerpo recto. Lo que ensancha la espalda.',[4,'8'],[4,'12'],90,'m'],
+  ['Remo con toalla en puerta','Toalla alrededor de las dos perillas de una puerta cerrada, inclínate atrás y jala con los codos hacia atrás.',[3,'12'],[4,'15'],60,'m'],
+  ['Remo a una mano con mochila','Apoyado en una silla, jala la mochila hacia la cadera, no al pecho. Dorsal.',[3,'12 por brazo'],[4,'15 por brazo'],60,'m'],
+  ['Y-T-W en el piso','Boca abajo, brazos en Y, luego T, luego W. Hombro de atrás y postura recta.',[3,'8 de cada'],[3,'12 de cada'],45,'f'],
+  ['Curl con mochila','Codos pegados al cuerpo, sube y baja en 3 s. Bíceps.',[3,'12'],[4,'15'],60,'f'],
+  ['Curl martillo con garrafón','Palmas viéndose entre sí. Brazo más grueso.',[3,'12'],[3,'15'],45,'f'],
+  ['Elevación de piernas','Acostado, sube piernas rectas sin arquear la espalda baja. Abdomen bajo.',[3,'12'],[4,'15'],45,'a'],
+  ['Plancha','Cuerpo recto, aprieta abdomen y glúteo.',[3,'30 s'],[3,'50 s'],30,'a']]},
+ C:{n:'Piernas, glúteo y hombros',sub:'Proporción: piernas que acompañan al torso',t:'≈ 40 min',ex:[
+  ['Sentadilla búlgara','Pie de atrás sobre una silla, baja lento. Intermedio: con mochila pesada.',[4,'10 por pierna'],[4,'12 por pierna'],90,'m'],
+  ['Sentadilla lenta','3 s bajando, 1 s abajo, sube. Muslo marcado sin pesas.',[3,'15'],[4,'20'],60,'m'],
+  ['Peso muerto a una pierna','Cadera atrás, espalda recta. Parte de atrás de la pierna y glúteo.',[3,'10 por pierna'],[3,'12 por pierna'],60,'m'],
+  ['Puente de glúteo a una pierna','Empuja con el talón y aprieta 2 s arriba.',[3,'12 por pierna'],[3,'15 por pierna'],45,'f'],
+  ['Pantorrilla a una pierna','En el borde de un escalón, sube completo y baja lento.',[3,'15 por pierna'],[4,'20 por pierna'],45,'f'],
+  ['Elevaciones laterales','Segunda dosis de la semana: hombros anchos necesitan frecuencia.',[3,'15'],[4,'20'],45,'f'],
+  ['Abdominal bicicleta','Codo a rodilla contraria, lento y controlado. Oblicuos.',[3,'20'],[3,'30'],30,'a'],
+  ['Vacío abdominal','De pie, saca todo el aire y mete el ombligo hacia la columna. Cintura más chica.',[3,'20 s'],[4,'30 s'],30,'a']]}
 };
 const SKEY='cf-v1';
 let S;
